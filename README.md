@@ -11,6 +11,8 @@
 - [발표 슬라이드 PDF](https://raw.githubusercontent.com/KCU-Hub/antigravity-assistant-workshop/main/antigravity-assistant-workshop.pdf) · [전체 자료 ZIP](https://github.com/KCU-Hub/antigravity-assistant-workshop/archive/refs/heads/main.zip)
 - [앱에서 여는 비서 설정](.agents/agents/workshop-assistant.md) · [SDK 연결](examples/sdk_assistant.py) · [브라우저 예제](examples/web_assistant.py)
 
+지난 학기에는 [Gemma 4 강의 복습 퀴즈 생성기](https://github.com/KCU-Hub/gemma4-quiz)로 강의자료를 읽고 복습 문제를 만들었습니다. 저장소에서 지난 발표 자료와 운영체제별 설치 안내를 볼 수 있습니다. 당시 실습에서는 Ollama로 모델을 내려받아 노트북에서 실행했습니다.
+
 ## 실습에서 만드는 비서
 
 Antigravity 앱에서 준비된 비서에게 실습 자료 요약이나 체크리스트 작성을 맡겨 봅니다. 로컬 브라우저 예제는 같은 역할 파일의 본문을 읽어 Antigravity SDK에 전달합니다. Python이 브라우저 입력과 README를 SDK에 보내고, 돌려받은 답을 화면에 표시합니다. [커스텀 에이전트](https://antigravity.google/blog/introducing-custom-agents)

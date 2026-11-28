@@ -1,0 +1,7 @@
+{
+  "display_name": "KCU 학습 비서",
+  "description": "개인 캘린더와 수업 메일 이벤트를 지정한 대화로 전달합니다.",
+  "command": "python3",
+  "args": ["-m", "examples.study_assistant", "run", "config.json"],
+  "restart_policy": "on-failure"
+}

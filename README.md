@@ -95,6 +95,17 @@ python3 -m examples.calendar.web_assistant --demo
 
 SDK로 일정을 해석하려면 위에서 설정한 가상환경과 API 키로 `.venv/bin/python -m examples.calendar.web_assistant`를 실행합니다. Windows PowerShell에서는 `.\.venv\Scripts\python.exe -m examples.calendar.web_assistant`를 실행합니다. 예시 모드와 SDK 모드의 일정은 각각 `.workshop/demo.sqlite3`, `.workshop/calendar.sqlite3`에 저장됩니다. [일정 해석 코드](examples/calendar/calendar_assistant.py) · [아이콘 라이선스](https://github.com/lucide-icons/lucide/blob/main/LICENSE)
 
+## 마무리 응용 · 내 수업 캘린더
+
+[KCU-Hub의 학사일정](https://kcu-hub.github.io/kcu-schedule/)은 학교 공통 일정을 조회하고 구독하는 예입니다. 마지막 과제에서는 각자 듣는 과목의 마감일을 사용합니다.
+
+1. 학교에서 학생에게 제공하는 LMS API를 사용할 수 있다면 본인 계정으로 직접 조회해 과목명, 과제명, 마감 시각 목록을 준비합니다. 학생용 API의 제공 여부와 인증 방법은 공개 안내에서 확인되지 않았습니다. 발표에서는 아래 가상 일정으로 같은 요청을 시도할 수 있습니다.
+2. Antigravity에서 캘린더를 만들 작업 폴더를 열고 비서에게 요청합니다.
+
+> 다음은 내 과제 목록이야. 프로그래밍 실습 보고서는 12월 3일 18시, 자료구조 트리 과제는 12월 4일 23시 59분까지야. 둘 다 2026년 한국 시간이야. 이 목록으로 12월 캘린더를 만들어 줘. 과목별로 색을 다르게 하고, 일정을 누르면 과제명과 마감 시각이 보이게 해 줘.
+
+3. 캘린더에서 과제 하나를 열어 원래 목록의 날짜와 마감 시각이 일치하는지 확인합니다.
+
 ## 슬라이드 화면 출처
 
 - 학생 혜택 [Google One 공식 신청 안내](https://support.google.com/googleone/answer/17422238?hl=ko)

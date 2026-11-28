@@ -4,9 +4,11 @@
 
 발표 윤지연 · 고려사이버대학교 소프트웨어학부 부회장 · 퓨어프롬프트 AI 개발자
 
-## 자료 받기
+## KCU-Hub에서 자료 받기
 
-- [발표 슬라이드 PDF](https://raw.githubusercontent.com/heznpc/antigravity-assistant-workshop/main/antigravity-assistant-workshop.pdf) · [전체 자료 ZIP](https://github.com/heznpc/antigravity-assistant-workshop/archive/refs/heads/main.zip)
+[KCU-Hub](https://github.com/orgs/KCU-Hub)는 이번 세미나 코드와 주차별 Python 실습 자료를 함께 볼 수 있는 GitHub 조직입니다. 발표를 따라오려면 [세미나 저장소](https://github.com/KCU-Hub/antigravity-assistant-workshop)를 열고 아래 명령으로 코드를 받으세요.
+
+- [발표 슬라이드 PDF](https://raw.githubusercontent.com/KCU-Hub/antigravity-assistant-workshop/main/antigravity-assistant-workshop.pdf) · [전체 자료 ZIP](https://github.com/KCU-Hub/antigravity-assistant-workshop/archive/refs/heads/main.zip)
 - [앱에서 여는 비서 설정](.agents/agents/workshop-assistant.md) · [SDK 연결](examples/sdk_assistant.py) · [브라우저 예제](examples/web_assistant.py)
 
 ## 실습에서 만드는 비서
@@ -37,16 +39,41 @@ Antigravity 앱에서 준비된 비서에게 실습 자료 요약이나 체크�
 
 ### 1. 저장소를 클론하고 앱에서 열기
 
-Git과 Python 3.11 이상을 준비합니다. 학교 계정으로 학생 신분을 확인해 무료로 시작할 수 있다는 점이 이 실습에서 Antigravity를 고른 첫 번째 이유입니다. [Google One 학생 혜택 안내](https://support.google.com/googleone/answer/17422238?hl=ko) · [Antigravity 다운로드](https://antigravity.google/download)
+Git과 Python 3.11 이상을 준비합니다. 학생 혜택 대상과 신청 조건은 Google One에서 확인합니다. 학교 계정으로 SDK까지 무료 호출할 수 있는지는 재학생 계정에서 검증이 남아 있습니다. [Google One 학생 혜택 안내](https://support.google.com/googleone/answer/17422238?hl=ko) · [Antigravity 다운로드](https://antigravity.google/download)
 
 ```sh
-git clone https://github.com/heznpc/antigravity-assistant-workshop.git
+git clone https://github.com/KCU-Hub/antigravity-assistant-workshop.git
 cd antigravity-assistant-workshop
 ```
 
 Antigravity 앱에서 클론한 폴더를 작업공간으로 열고 에이전트 목록에서 `workshop-assistant`를 선택합니다. “README를 읽고 실습 준비물 3가지를 체크리스트로 만들어 줘”라고 요청해 봅니다. 발표에서는 클론한 [설정 파일](.agents/agents/workshop-assistant.md)을 열어 역할과 도구가 지정된 부분을 살펴봅니다.
 
-### 2. 브라우저에서 실행하기
+### 2. 터미널에서 SDK로 직접 요청 보내기
+
+예시 모드를 실행 중이라면 `Ctrl+C`로 종료합니다. SDK를 설치하고 Gemini API 키를 환경 변수에 설정한 뒤 터미널에서 요청을 보냅니다. SDK 키 발급과 호출 한도는 앱의 학생 혜택과 별도로 확인합니다. [Gemini API 키 안내](https://ai.google.dev/gemini-api/docs/api-key) · [호출 한도](https://ai.google.dev/gemini-api/docs/rate-limits)
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+export GEMINI_API_KEY='발급받은-키'
+.venv/bin/python examples/sdk_assistant.py "신입생 환영 글을 써 줘."
+```
+
+Windows PowerShell에서는 `py -m venv .venv`로 가상환경을 만든 뒤 `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`, `$env:GEMINI_API_KEY = '발급받은-키'`, `.\.venv\Scripts\python.exe examples/sdk_assistant.py "신입생 환영 글을 써 줘."`를 순서대로 실행합니다.
+
+역할 파일의 본문에 “처음 참여하는 신입생에게 존댓말로 두 문장만 씁니다”를 추가하고 같은 명령을 다시 실행해 답변의 길이와 말투를 비교해 보세요.
+
+### 활용 구상 · 디스코드에서 비서 부르기
+
+디스코드 채널에서 참가자가 `/비서` 명령에 요청을 적으면, 봇이 같은 역할 파일로 SDK를 호출하고 답을 채널에 올리는 방식입니다. 발표자가 봇을 운영하면 모델 호출에는 발표자 키와 한도가 적용됩니다. 이번 저장소에서 실행할 수 있는 기본 예제는 터미널 비서이고 디스코드 봇은 연결 방식을 설명하는 예입니다.
+
+### 발표에서 볼 코드
+
+1. [역할 파일](.agents/agents/workshop-assistant.md)의 Markdown 본문이 비서의 역할을 정합니다. YAML의 `tools`는 Antigravity 앱에서 쓰는 도구 설정입니다.
+2. [SDK 연결](examples/sdk_assistant.py)이 그 본문을 읽고 `LocalAgentConfig`의 `system_instructions`로 전달합니다.
+3. [웹앱](examples/web_assistant.py)이 브라우저 입력에 README를 붙여 `assistant.chat(request)`를 호출하고 화면에 답을 표시합니다. 브라우저 요청은 각각 새 세션에서 실행됩니다.
+
+### 선택 예제 · 브라우저에서 실행하기
 
 Python 3.11 이상에서 저장소의 루트 폴더를 열고 실행합니다. Windows에서는 `python3` 대신 `py`를 사용합니다.
 
@@ -55,25 +82,6 @@ python3 examples/web_assistant.py --demo
 ```
 
 [실습 준비 비서](http://127.0.0.1:8000)를 열고 **비서에게 요청**을 누릅니다. 예시 모드는 API 키 없이 화면에 안내된 두 요청의 준비된 답을 볼 수 있습니다.
-
-### 3. SDK로 직접 요청 보내기
-
-예시 모드를 실행 중이라면 `Ctrl+C`로 종료합니다. SDK를 설치하고 Gemini API 키를 환경 변수에 설정한 뒤 `--demo` 없이 다시 실행하면 브라우저에서 입력한 요청을 SDK로 보냅니다. SDK 키 발급과 호출 한도는 앱의 학생 혜택과 별도로 확인합니다. [Gemini API 키 안내](https://ai.google.dev/gemini-api/docs/api-key) · [호출 한도](https://ai.google.dev/gemini-api/docs/rate-limits)
-
-```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-export GEMINI_API_KEY='발급받은-키'
-.venv/bin/python examples/web_assistant.py
-```
-
-Windows PowerShell에서는 `py -m venv .venv`로 가상환경을 만든 뒤 `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`, `$env:GEMINI_API_KEY = '발급받은-키'`, `.\.venv\Scripts\python.exe examples/web_assistant.py`를 순서대로 실행합니다.
-
-### 발표에서 볼 코드
-
-1. [역할 파일](.agents/agents/workshop-assistant.md)의 Markdown 본문이 비서의 역할을 정합니다. YAML의 `tools`는 Antigravity 앱에서 쓰는 도구 설정입니다.
-2. [SDK 연결](examples/sdk_assistant.py)이 그 본문을 읽고 `LocalAgentConfig`의 `system_instructions`로 전달합니다.
-3. [웹앱](examples/web_assistant.py)이 브라우저 입력에 README를 붙여 `assistant.chat(request)`를 호출하고 화면에 답을 표시합니다. 브라우저 요청은 각각 새 세션에서 실행됩니다.
 
 ## 선택 예제 — 캘린더에 일정 저장
 
